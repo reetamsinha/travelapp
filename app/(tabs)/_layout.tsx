@@ -1,0 +1,5 @@
+import { Tabs } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { colors } from '@/theme';
+const icons = { index: 'compass-outline', trips: 'briefcase-outline', map: 'map-outline', budget: 'pie-chart-outline', profile: 'person-outline' } as const;
+export default function TabLayout() { return <Tabs screenOptions={({ route }) => ({ headerShown: false, tabBarActiveTintColor: colors.forest, tabBarInactiveTintColor: colors.muted, tabBarStyle: { height: 84, paddingTop: 10, paddingBottom: 20, borderTopColor: colors.line, backgroundColor: colors.white }, tabBarLabelStyle: { fontSize: 10, fontWeight: '600' }, tabBarIcon: ({ color, size }) => <Ionicons name={icons[route.name as keyof typeof icons] as never} size={size} color={color} /> })}><Tabs.Screen name="index" options={{ title: 'Explore' }} /><Tabs.Screen name="trips" options={{ title: 'My Trips' }} /><Tabs.Screen name="map" options={{ title: 'Map' }} /><Tabs.Screen name="budget" options={{ title: 'Budget' }} /><Tabs.Screen name="profile" options={{ title: 'Profile' }} /></Tabs>; }
